@@ -270,17 +270,93 @@ Example:
 A request to "api/2/streams/1/heartbeat" would produce a response code of 200 with no response body.
 
 
-### POST api/2/streams/:id/next/
+### POST api/2/streams/:id/skip/
 
-Advances to the next sound.
+Fades out current asset and advances to the next asset in the playlist.
 
 Access permissions:
 * Authenticated (Requires token)
 
 Example:
 
-A request to "api/2/streams/1/next" would produce a response code of 200 with no response body.
+A request to `api/2/streams/1/skip/` would produce a response code of 200 and body:
 
+```
+{
+  "success": true
+}
+```
+
+### POST api/2/streams/:id/playasset/
+
+Fades out current asset and advances to the asset specified in the `POST` body.
+
+Request Body Parameters:
+* `asset_id`
+
+Access permissions:
+* Authenticated (Requires token)
+
+Example:
+
+A request to `api/2/streams/1/playasset/` would produce a response code of 200 and body:
+
+```
+{
+  "success": true
+}
+```
+
+### POST api/2/streams/:id/replayasset/
+
+Fades out current asset and plays it again in accordance with audiotrack parameters.
+
+Access permissions:
+* Authenticated (Requires token)
+
+Example:
+
+A request to `api/2/streams/1/replayasset/` would produce a response code of 200 and body:
+
+```
+{
+  "success": true
+}
+```
+
+### POST api/2/streams/:id/pause/
+
+Fades out current asset and prevents any new assets from being added to audiotrack while still continuing to update playlist.
+
+Access permissions:
+* Authenticated (Requires token)
+
+Example:
+
+A request to `api/2/streams/1/pause/` would produce a response code of 200 and body:
+
+```
+{
+  "success": true
+}
+```
+
+### POST api/2/streams/:id/resume/
+
+Undoes `api/2/streams/:id/pause/` by immediately adding top playlist asset to audiotrack and continuing per normal operation.
+
+Access permissions:
+* Authenticated (Requires token)
+
+Example:
+
+A request to `api/2/streams/1/resume/` would produce a response code of 200 and body:
+
+```
+{
+  "success": true
+}
+```
 
 ### GET api/2/streams/:id/current
 
@@ -290,7 +366,7 @@ Authenticated (Requires Token)
 
 Example:
 
-A GET request to "api/2/streams/64/current" would produce a result similar to:
+A GET request to `api/2/streams/64/current` would produce a result similar to:
 
 ```json
 {
@@ -300,6 +376,26 @@ A GET request to "api/2/streams/64/current" would produce a result similar to:
     "current_server_time": "2015-03-13T12:01:39.883486"
 }
 ```
+
+### GET api/2/streams/:id/active/
+
+Returns a boolean representing whether a stream of certain `stream_id` is currently active.
+
+Access permissions:
+
+Authenticated (Requires Token)
+
+Example:
+
+A GET request to `api/2/streams/64/active` would produce a result similar to:
+
+```json
+{
+  "stream_id": 64,
+  "exists": true
+}
+```
+if the stream was currently active.
 
 ### POST api/2/envelopes/
 
@@ -315,7 +411,7 @@ Access permissions:
 
 Example:
 
-A POST request to "api/2/envelopes/" with a body parameter of session_id=64 would produce a result similar to:
+A POST request to `api/2/envelopes/` with a body parameter of session_id=64 would produce a result similar to:
 
 ```json
 {
