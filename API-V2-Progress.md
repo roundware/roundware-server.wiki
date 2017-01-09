@@ -377,7 +377,7 @@ A GET request to `api/2/streams/64/current` would produce a result similar to:
 }
 ```
 
-### GET api/2/streams/:id/active/
+### GET api/2/streams/:id/isactive/
 
 Returns a boolean representing whether a stream of certain `stream_id` is currently active.
 
@@ -387,12 +387,12 @@ Authenticated (Requires Token)
 
 Example:
 
-A GET request to `api/2/streams/64/active` would produce a result similar to:
+A GET request to `api/2/streams/64/isactive` would produce a result similar to:
 
 ```json
 {
   "stream_id": 64,
-  "exists": true
+  "active": true
 }
 ```
 if the stream was currently active.
