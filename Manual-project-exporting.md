@@ -1,5 +1,33 @@
 There is not yet a process to automatically dump a project and it's dependencies from a Roundware database. This is a rudimentary list of what's required to export the data required for a specific project from the database tables.
 
+### Core Objects
+* rw_project
+* rw_asset
+* rw_audiotrack
+* rw_envelope
+* rw_localizedstring
+* rw_session
+* rw_speaker
+* rw_tag
+* rw_timedasset
+* rw_uigroup
+* rw_uiitem
+* rw_vote
+
+### Data Analysis Objects
+* rw_event
+* rw_listeninghistoryitem
+
+### Non Project Specific Objects
+These might best be manually merged; often no merging will be required due to full overlap.
+* rw_language
+* rw_tagcategory
+* rw_userprofile
+
+
+***
+
+
 * rw_asset - project_id
 * rw_asset_loc_description - asset_id
 * rw_asset_tags - asset_id
