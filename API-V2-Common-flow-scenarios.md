@@ -1,28 +1,28 @@
-##App open and initialize
+## App open and initialize
 
-#####Obtain Token
+##### Obtain Token
 
     POST api/2/users
 
 Should be done ONCE per application install. Tokens do not expire.
 
-#####Create new session
+##### Create new session
 
     POST api/2/sessions
 
-#####Get project data
+##### Get project data
 
     GET api/2/projects/:id
 
-#####Get tags for project
+##### Get tags for project
 
     GET api/2/projects/:id/tags?session_id=1
 
 session_id parameter is used for localization currently as each session is assigned a localization and tags require localization.  It is optional, defaulting to 'en'.
 
-##Listen
+## Listen
 
-#####Request new audio stream
+##### Request new audio stream
 
     POST api/2/stream
 
@@ -37,7 +37,7 @@ Optional parameters
     tags
     audio_stream_bitrate
 
-#####Modify audio stream for tag filter updates
+##### Modify audio stream for tag filter updates
 
     PATCH api/2/stream
 
@@ -45,7 +45,7 @@ Required parameter
 
     tags
 
-#####Modify audio stream for location updates
+##### Modify audio stream for location updates
 
     PATCH api/2/stream
 
@@ -54,9 +54,9 @@ Required parameters
     latitude
     longitude
 
-###Speak
+## Speak
 
-#####Create new envelope
+##### Create new envelope
 
     POST api/2/envelopes/
 
@@ -64,7 +64,7 @@ Required parameter
 
     session_id
 
-#####Upload new asset
+##### Upload new asset
 
     POST api/2/envelopes/:id/assets/
 
